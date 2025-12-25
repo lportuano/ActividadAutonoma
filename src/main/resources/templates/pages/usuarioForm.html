@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario | E-Libro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-950 text-white flex flex-col min-h-screen">
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="flex-grow flex items-center justify-center py-12">
+    <div class="max-w-2xl w-full mx-auto p-8 bg-gray-900 rounded-2xl border border-purple-800 shadow-2xl">
+        <h1 class="text-3xl font-extrabold mb-8 text-white text-center">Registro de <span class="text-indigo-500">Usuario</span></h1>
+
+        <form th:action="@{/usuarios/registrarUsuario}" method="post" th:object="${usuario}" class="space-y-6">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="text" th:field="*{nombre}" id="nombre" class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-purple-600 appearance-none focus:outline-none focus:ring-0 focus:border-purple-400 peer" placeholder=" " required />
+                <label for="nombre" class="peer-focus:font-medium absolute text-sm text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-purple-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Nombre</label>
+            </div>
+
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="text" th:field="*{username}" id="username" class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-purple-600 appearance-none focus:outline-none focus:ring-0 focus:border-purple-400 peer" placeholder=" " required />
+                <label for="username" class="peer-focus:font-medium absolute text-sm text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-purple-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Usuario</label>
+            </div>
+
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="password" th:field="*{password}" id="password" class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-purple-600 appearance-none focus:outline-none focus:ring-0 focus:border-purple-400 peer" placeholder=" " required />
+                <label for="password" class="peer-focus:font-medium absolute text-sm text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-purple-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Contraseña</label>
+            </div>
+
+            <div class="flex gap-4 pt-6">
+                <button type="submit" class="flex-1 text-white bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:ring-indigo-900 font-bold rounded-lg text-sm px-5 py-3 transition uppercase tracking-wide">Guardar Usuario</button>
+                <a th:href="@{/usuarios}" class="flex-1 text-center text-gray-300 bg-gray-800 hover:bg-gray-700 border border-gray-600 font-bold rounded-lg text-sm px-5 py-3 transition uppercase tracking-wide">Ver Lista</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer class="bg-purple-900/20 border-t border-purple-800 p-8 text-center text-gray-500">
+    <div class="max-w-screen-xl mx-auto">
+        <p class="mb-2">© 2025 <span class="text-purple-400 font-semibold">E-Libro</span>. Todos los derechos reservados.</p>
+        <p class="text-sm italic">Desarrollado por: <span class="text-gray-300">Roy Armijos</span>.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.js"></script>
+</body>
+</html>

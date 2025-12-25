@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Usuarios | E-Libro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-950 text-white flex flex-col min-h-screen">
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="flex-grow p-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-10">
+            <h1 class="text-3xl font-bold border-l-4 border-indigo-600 pl-4">Usuarios</h1>
+            <a th:href="@{/usuarios/formUsuario}" class="bg-indigo-600 py-2.5 px-5 rounded-lg font-bold">+ Nuevo Usuario</a>
+        </div>
+
+        <div class="overflow-hidden rounded-xl border border-purple-800">
+            <table class="w-full text-sm text-left text-gray-300">
+                <thead class="bg-indigo-900/30 text-indigo-200">
+                <tr>
+                    <th class="px-6 py-4">Código</th>
+                    <th class="px-6 py-4">Nombre</th>
+                    <th class="px-6 py-4">Username</th>
+                    <th class="px-6 py-4 text-center">Acciones</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-purple-900/30">
+                <tr th:each="usuario: ${usuarios}" class="bg-gray-900 hover:bg-gray-800/50">
+                    <td th:text="${usuario.id}" class="px-6 py-4 text-indigo-400 font-mono"></td>
+                    <td th:text="${usuario.nombre}" class="px-6 py-4 font-bold text-white"></td>
+                    <td th:text="${usuario.username}" class="px-6 py-4"></td>
+                    <td class="px-6 py-4 text-center space-x-4">
+                        <a th:href="@{/usuarios/editarUsuario/} + ${usuario.id}" class="text-blue-400 underline">Editar</a>
+                        <form th:action="@{/usuarios/eliminarUsuario/} + ${usuario.id}" method="post" class="inline">
+                            <input type="hidden" name="_method" value="delete">
+                            <button type="submit" class="text-red-500 underline">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-purple-900/20 border-t border-purple-800 p-8 text-center text-gray-500">
+    <p>© 2025 E-Libro. Roy Armijos.</p>
+</footer>
+</body>
+</html>

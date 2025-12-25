@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Libro | E-Libro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-950 text-white flex flex-col min-h-screen">
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="flex-grow flex items-center justify-center py-10">
+    <div class="max-w-2xl w-full mx-auto p-8 bg-gray-900 rounded-2xl border border-purple-800 shadow-2xl">
+        <h1 class="text-3xl font-extrabold mb-8 text-white text-center text-purple-500">Nuevo Libro</h1>
+        <form th:action="@{/libros/registrarLibro}" method="post" th:object="${libro}" class="space-y-6">
+            <input type="hidden" th:field="*{id}" />
+            <div class="relative z-0 w-full mb-5 group">
+                <input type="text" th:field="*{titulo}" class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-purple-600 focus:border-purple-400 peer" placeholder=" " required />
+                <label class="absolute text-sm text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 peer-focus:text-purple-400">Título</label>
+            </div>
+            <div class="relative z-0 w-full mb-5 group">
+                <textarea th:field="*{descripcion}" rows="3" class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-purple-600 focus:border-purple-400 peer" placeholder=" " required></textarea>
+                <label class="absolute text-sm text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 peer-focus:text-purple-400">Descripción</label>
+            </div>
+            <div class="grid md:grid-cols-2 md:gap-6">
+                <div class="relative z-0 w-full mb-5 group">
+                    <input type="text" th:field="*{isbn}" class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-purple-600 focus:border-purple-400 peer" placeholder=" " required />
+                    <label class="absolute text-sm text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 peer-focus:text-purple-400">ISBN</label>
+                </div>
+                <div class="relative z-0 w-full mb-5 group">
+                    <input type="number" th:field="*{stock}" class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-purple-600 focus:border-purple-400 peer" placeholder=" " required />
+                    <label class="absolute text-sm text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 peer-focus:text-purple-400">Stock</label>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <button type="submit" class="flex-1 bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 rounded-lg">GUARDAR</button>
+                <a th:href="@{/libros}" class="flex-1 bg-gray-800 text-center py-3 rounded-lg">CANCELAR</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer class="bg-purple-900/20 border-t border-purple-800 p-8 text-center text-gray-500">
+    <p>© 2025 E-Libro. Roy Armijos.</p>
+</footer>
+</body>
+</html>
